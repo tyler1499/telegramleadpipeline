@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  pipeline:
+    image: ghcr.io/cwilli-33/telegram-lead-pipeline:latest
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    env_file:
+      - .env
+    environment:
+      - PORT=${PORT:-8000}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${PORT:-8000}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
